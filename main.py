@@ -140,26 +140,33 @@ def icon_kyiv(d, x, y, w, h):
     d.ellipse([x + 262, base - 18, x + 284, base + 2], fill=(255, 210, 110))
 
 
-def icon_ballot(d, x, y, w, h):
+def icon_marble(d, x, y, w, h):
+    """Gambia's marble voting: a ballot drum with marbles, under the flag."""
     d.rectangle([x, y, x + w, y + h], fill=(236, 228, 208))
-    # Gambia stripes: red, blue, green
-    d.rectangle([x, y, x + w, y + 12], fill=(206, 17, 38))
-    d.rectangle([x, y + 12, x + w, y + 17], fill=(255, 255, 255))
-    d.rectangle([x, y + 17, x + w, y + 27], fill=(12, 93, 169))
-    d.rectangle([x, y + 27, x + w, y + 32], fill=(255, 255, 255))
-    d.rectangle([x, y + 32, x + w, y + 44], fill=(58, 119, 40))
-    # ballot box
-    bx, by = x + w // 2 - 45, y + 50
-    d.rectangle([bx, by, bx + 90, by + 24], fill=(250, 248, 242), outline=INK, width=3)
-    d.rectangle([bx - 6, by - 8, bx + 96, by], fill=RED, outline=INK, width=2)
-    d.rectangle([bx + 36, by - 6, bx + 54, by - 1], fill=INK)
-    # ballot paper going in
-    d.polygon([(bx + 38, by - 22), (bx + 62, by - 22), (bx + 56, by - 6), (bx + 44, by - 6)],
-              fill=(255, 255, 255), outline=INK)
-    d.line([(bx + 43, by - 17), (bx + 57, by - 17)], fill=INK, width=2)
-    # check mark on box front
-    d.line([(bx + 12, by + 13), (bx + 22, by + 20)], fill=(58, 119, 40), width=4)
-    d.line([(bx + 22, by + 20), (bx + 38, by + 5)], fill=(58, 119, 40), width=4)
+    # Gambia stripes: red, blue, green (scaled to the strip height)
+    d.rectangle([x, y, x + w, y + 8], fill=(206, 17, 38))
+    d.rectangle([x, y + 8, x + w, y + 11], fill=(255, 255, 255))
+    d.rectangle([x, y + 11, x + w, y + 18], fill=(12, 93, 169))
+    d.rectangle([x, y + 18, x + w, y + 21], fill=(255, 255, 255))
+    d.rectangle([x, y + 21, x + w, y + 30], fill=(58, 119, 40))
+    # ballot drum (cylinder), left of centre
+    cx = x + w // 2 - 52
+    d.rectangle([cx - 36, y + 42, cx + 36, y + 64], fill=(196, 164, 108), outline=INK, width=2)
+    d.ellipse([cx - 36, y + 34, cx + 36, y + 50], fill=(222, 196, 140), outline=INK, width=2)
+    d.ellipse([cx - 36, y + 56, cx + 36, y + 72], fill=(196, 164, 108))
+    d.arc([cx - 36, y + 56, cx + 36, y + 72], 0, 180, fill=INK, width=2)
+    # metal bands
+    d.line([(cx - 36, y + 52), (cx + 36, y + 52)], fill=(96, 84, 60), width=2)
+    d.line([(cx - 36, y + 60), (cx + 36, y + 60)], fill=(96, 84, 60), width=2)
+    # slot on the drum top + one marble about to drop in
+    d.rectangle([cx - 10, y + 40, cx + 10, y + 44], fill=INK)
+    d.ellipse([cx - 5, y + 33, cx + 5, y + 43], fill=(206, 17, 38), outline=INK, width=1)
+    # pile of marbles waiting beside the drum
+    for mx, my, col in [(cx + 62, y + 60, (58, 119, 40)),
+                        (cx + 76, y + 60, (12, 93, 169)),
+                        (cx + 69, y + 48, (206, 17, 38))]:
+        d.ellipse([mx - 7, my - 7, mx + 7, my + 7], fill=col, outline=INK, width=1)
+        d.ellipse([mx - 3, my - 4, mx, my - 1], fill=(255, 255, 255))
 
 
 def icon_bitcoin(d, x, y, w, h):
@@ -186,6 +193,8 @@ def icon_riyadh(d, x, y, w, h):
     # stars
     for sx, sy in [(20, 16), (70, 26), (110, 14), (130, 24)]:
         d.ellipse([x + sx, y + sy, x + sx + 3, y + sy + 3], fill=(240, 238, 230))
+    # "INTERCEPTED" label, top left
+    d.text((x + 8, y + 5), "INTERCEPTED", font=font(SANS_B, 11), fill=(255, 210, 110))
     # Al Faisaliah tower silhouette
     tx = x + w // 2
     d.polygon([(tx - 34, y + h), (tx - 16, y + 26), (tx + 16, y + 26), (tx + 34, y + h)],
@@ -194,13 +203,35 @@ def icon_riyadh(d, x, y, w, h):
     for wy in range(y + 66, y + h - 6, 14):
         d.rectangle([tx - 24, wy, tx - 14, wy + 6], fill=(255, 210, 110))
         d.rectangle([tx + 14, wy, tx + 24, wy + 6], fill=(255, 210, 110))
-    # interceptor burst top right
-    bx, by = x + w - 46, y + 34
-    for dx, dy in [(0, -16), (12, -10), (16, 0), (12, 10), (0, 16), (-12, 10), (-16, 0), (-12, -10)]:
-        d.line([(bx, by), (bx + dx, by + dy)], fill=(255, 190, 80), width=3)
-    d.ellipse([bx - 8, by - 8, bx + 8, by + 8], fill=(255, 240, 160))
-    # missile trail
-    d.line([(x + 26, y + 22), (bx - 14, by - 4)], fill=(255, 190, 80), width=3)
+    # incoming missile, nose-first toward the tower, with smoke trail.
+    # Direction unit u (down-right), perpendicular p; nose N, tail T.
+    ux, uy = 0.878, 0.479
+    px, py = -uy, ux
+    nx, ny = x + 108, y + 82         # nose tip (interception point)
+    tx_, ty_ = x + 48, y + 48         # tail end
+    bx_, by_ = nx - 16 * ux, ny - 16 * uy   # cone base centre
+    hw = 5
+    # smoke puffs trailing behind the tail (kept inside the icon)
+    for k, r in enumerate((7, 6, 5)):
+        sx, sy = tx_ - (k + 1) * 11 * ux, ty_ - (k + 1) * 11 * uy
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(198, 196, 188))
+    # body
+    d.polygon([(bx_ + hw * px, by_ + hw * py), (tx_ + hw * px, ty_ + hw * py),
+               (tx_ - hw * px, ty_ - hw * py), (bx_ - hw * px, by_ - hw * py)],
+              fill=(210, 214, 218), outline=(70, 70, 70))
+    # tail fins
+    d.polygon([(tx_, ty_), (tx_ - 11 * ux + 12 * py, ty_ - 11 * uy + 12 * px),
+               (tx_ - 3 * ux + 12 * py, ty_ - 3 * uy + 12 * px)], fill=(180, 184, 190))
+    d.polygon([(tx_, ty_), (tx_ - 11 * ux - 12 * py, ty_ - 11 * uy - 12 * px),
+               (tx_ - 3 * ux - 12 * py, ty_ - 3 * uy - 12 * px)], fill=(180, 184, 190))
+    # nose cone
+    d.polygon([(nx, ny), (bx_ + hw * px, by_ + hw * py), (bx_ - hw * px, by_ - hw * py)],
+              fill=(235, 235, 228), outline=(70, 70, 70))
+    # small interception burst at the nose
+    for dx, dy in [(0, -9), (7, -6), (9, 0), (7, 6), (0, 9), (-7, 6), (-9, 0), (-7, -6)]:
+        d.line([(nx, ny), (nx + dx, ny + dy)], fill=(255, 190, 80), width=2)
+    d.ellipse([nx - 7, ny - 7, nx + 7, ny + 7], fill=(255, 140, 40))
+    d.ellipse([nx - 4, ny - 4, nx + 4, ny + 4], fill=(255, 240, 160))
 
 
 def card_frame(d, x, y, w, h):
@@ -283,12 +314,12 @@ def main():
          "Gunmen storm Barrick's Reko Diq camp. 8 dead, 3 of them foreigners; all 7 attackers killed.",
          "AP  •  6 DEC 2026")
     card(d, M + cw + 14, y2, cw, h2, icon_kyiv, "UKRAINE",
-         "KYIV HIT AGAIN — 12 KILLED",
-         "Overnight missiles and drones hit Kyiv and the Kaniv dam. All 25 cruise missiles shot down.",
+         "UKRAINE HIT: 12 KILLED",
+         "Missiles hit Kyiv and the Kaniv dam overnight. 12 killed across Ukraine; 25 cruise missiles down.",
          "REUTERS  •  6 DEC 2026")
-    card(d, M + 2 * (cw + 14), y2, cw, h2, icon_ballot, "THE GAMBIA",
+    card(d, M + 2 * (cw + 14), y2, cw, h2, icon_marble, "THE GAMBIA",
          "GAMBIA COUNTS THE VOTES",
-         "Barrow seeks a third term as ballots are tallied. Result due Sunday night.",
+         "Barrow seeks a third term as votes are tallied. Result due Sunday night.",
          "REUTERS  •  6 DEC 2026")
 
     # ---------------- row 3: two wide cards ----------------
@@ -337,7 +368,7 @@ def main():
     bf = font(SANS, 16)
     briefs = [
         "MI6: 600,000+ Russian troops killed — AP",
-        "70,000 Gaza tents flooded in rain — AL JAZEERA",
+        "103,000 Gaza tents flooded in storms — GAZA HERALD",
         "US admiral: China's space test 'brazen' — REUTERS",
         "SPORT: Chelsea 3–0 Liverpool",
     ]
@@ -351,7 +382,7 @@ def main():
     # ---------------- footer ----------------
     ff = font(SANS, 14)
     draw_center(d, W // 2, 994,
-                "Sources: AP, Reuters, CNBC, Al Jazeera  •  Events of 6 December 2026, in any time zone  •  Drawn by code",
+                "Sources: AP, Reuters, CNBC, Gaza Herald  •  Events of 6 December 2026, in any time zone  •  Drawn by code",
                 ff, fill=GREY)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")

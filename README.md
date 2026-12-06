@@ -22,8 +22,8 @@ front page, six stories plus a briefs strip, one day:
 6. **Missile at Riyadh** — the Saudi-led coalition stops a Houthi missile
    aimed at Riyadh and hits back; the Houthis threaten Aramco HQ.
 
-Briefs: MI6 puts Russian troops killed in Ukraine above 600,000; 70,000
-tents flooded as rain hits Gaza camps; a U.S. admiral calls China's
+Briefs: MI6 puts Russian troops killed in Ukraine above 600,000; 103,000
+tents flooded in Gaza's winter storms; a U.S. admiral calls China's
 orbital weapon test "brazen"; Chelsea beat Liverpool 3–0.
 
 Every story names its source and the date on the canvas. Facts were

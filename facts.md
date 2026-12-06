@@ -6,7 +6,7 @@ carried over from memory or from earlier days' research without a
 fresh check. Date rule for this bounty: events that happened, or were
 first reported, on 6 December 2026 in any time zone.
 
-## Lead — Fort Hood firing squad (AP, CNN, WSJ)
+## Lead — Fort Hood firing squad (AP, CNN, WSJ — published 5 Dec 2026)
 - Former U.S. Army Maj. Nidal Malik Hasan was executed by a 14-soldier
   firing squad on Saturday at Fort Hood, Texas (4 live firers, 9 blanks,
   1 officer in charge). Pronounced dead 1:17 p.m. CST.
@@ -16,7 +16,7 @@ first reported, on 6 December 2026 in any time zone.
 - 1:17 p.m. CST 5 Dec = 02:17 WIB 6 Dec — the execution falls on
   6 December in Asian time zones.
 
-## Pakistan — Reko Diq mine siege (AP, CNN, The News, QNC News)
+## Pakistan — Reko Diq mine siege (AP, CNN, The News, QNC News — published 5 Dec 2026)
 - Gunmen attacked Barrick Mining's Reko Diq copper-gold camp in
   Balochistan during the night of 4–5 Dec, taking about two dozen
   hostages. The Balochistan Liberation Front claimed responsibility.
@@ -27,16 +27,19 @@ first reported, on 6 December 2026 in any time zone.
 - Headline says "8 KILLED" (the hostages); the body text says "8 dead,
   3 of them foreigners" — the soldier's death is not folded into the 8.
 
-## Ukraine — Kyiv hit again (Reuters, Kyiv Independent)
+## Ukraine — Kyiv hit again (Reuters, Kyiv Independent — published 5 Dec 2026)
 - Overnight 4–5 Dec and Saturday 5 Dec: Russia launched 25 cruise
   missiles (all shot down, per Kyiv), 123–125 drones and ballistic
   missiles at Kyiv, Kaniv and other regions; the Kaniv hydroelectric
   dam was targeted.
 - At least 12 killed across Ukraine on Saturday (Reuters updated toll):
   2 in Kyiv, 17 injured there; 4 in Zaporizhzhia; 2 in Balabyne.
-- Headline "12 KILLED" uses Reuters' updated Saturday toll.
+- Headline "12 KILLED" uses Reuters' updated Saturday toll. The image
+  now says "UKRAINE HIT: 12 KILLED" and the body "12 killed across
+  Ukraine" — the 12 is a nationwide toll (2 in Kyiv), so the headline
+  must not pin it to Kyiv alone.
 
-## The Gambia — election count (Reuters)
+## The Gambia — election count (Reuters — published 5 Dec 2026; count under way 6 Dec)
 - Gambians voted Saturday 5 Dec; incumbent Adama Barrow seeks a third
   term against Ousainou Darboe and Talib Ahmed Bensouda, among others.
 - Final results expected Sunday night (6 Dec). The count was under way
@@ -45,8 +48,10 @@ first reported, on 6 December 2026 in any time zone.
   third term and the result is due Sunday night.
 - A November poll put Barrow at 37.9% vs Darboe 24.2% — not shown, as
   it is a poll, not a result.
+- Gambians vote with marbles dropped into candidate drums (marble
+  voting) — the image draws a drum + marbles, not a generic ballot box.
 
-## Markets — Bitcoin (CNBC / Coin Metrics, Finnhub)
+## Markets — Bitcoin (CNBC / Coin Metrics — published 5 Dec 2026; Finnhub quote 00:58 UTC 6 Dec 2026)
 - Bitcoin fell as low as $40,906.74 early Saturday, below $41,000 for
   the first time since January 2024, then recovered to ~$42,887.
   About 50% below its 4 Nov level.
@@ -56,7 +61,7 @@ first reported, on 6 December 2026 in any time zone.
   encryption, after the 2 Dec U.S. agencies' warning. Standard Chartered
   cut its 2027 forecast to $100,000.
 
-## Middle East — missile at Riyadh (Reuters, SPA, AFP)
+## Middle East — missile at Riyadh (Reuters, SPA, AFP — published 5 Dec 2026)
 - Saturday 5 Dec: the Saudi-led coalition intercepted and destroyed a
   Houthi ballistic missile launched toward the Riyadh region, and said
   it had launched a "decisive military response".
@@ -70,14 +75,24 @@ first reported, on 6 December 2026 in any time zone.
 ## Briefs strip
 - MI6: chief Blaise Metreweli said Saturday at the Doha Forum that
   600,000+ Russian troops have been killed in Ukraine, 1.6M+ total
-  casualties, ~50,000 killed or wounded a month (AP/CNN, 5 Dec).
-- Gaza: about 70,000 tents flooded on the first day of Saturday's rains;
-  civil defence took 1,500+ calls overnight (Al Jazeera, 5 Dec).
+  casualties, ~50,000 killed or wounded a month (AP/CNN, published 5 Dec 2026).
+- Gaza: the Gaza Government Media Office said Saturday that 103,000+
+  tents have been flooded or damaged across three winter storm waves
+  since 7 Nov — wave 1 (7 Nov) 70,000 tents, wave 2 (from 2 Dec) 22,500,
+  wave 3 (Friday evening to Saturday 09:00) 11,130. The image now says
+  "103,000 Gaza tents flooded in storms" (Gaza Herald, published 5 Dec 2026).
+  CORRECTION: v1 said "70,000 Gaza tents flooded in rain" citing
+  Al Jazeera — that 70,000 figure is the FIRST wave only, from Al Jazeera's
+  article published 7 Nov 2026 (which also gave the 1,500+ civil defence
+  calls). Presenting it as Saturday's news was a one-month date error;
+  rule going forward: every figure in this file must carry its source's
+  publication date, and a "today" figure must match that date.
 - China space weapon: Adm. Samuel Paparo (INDOPACOM) said Saturday at
   the Reagan Forum that China's October orbital interception test was
-  "brazen" (Reuters, 5 Dec). The test itself was in late October —
+  "brazen" (Reuters, published 5 Dec 2026). The test itself was in late October —
   the image credits the admiral's Saturday comment, not the test date.
-- Sport: Chelsea beat Liverpool 3–0 in the Premier League (Saturday).
+- Sport: Chelsea beat Liverpool 3–0 in the Premier League (Saturday;
+  Reuters, published 5 Dec 2026).
 
 ## Deliberately NOT used
 - Warren Buffett's death (1 Dec) — not 6 Dec news.
